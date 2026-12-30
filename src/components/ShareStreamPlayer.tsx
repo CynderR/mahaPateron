@@ -240,7 +240,7 @@ const ShareStreamPlayer: React.FC<ShareStreamPlayerProps> = ({
 
       <StreamEpisodeMetadata
         description={post.description}
-        metadataClassName="stream-metadata stream-desktop-only"
+        showMetadata={false}
         notesClassName="stream-description stream-desktop-only"
       />
 
