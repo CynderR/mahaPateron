@@ -3,6 +3,12 @@ import { usePlayer } from '../contexts/PlayerContext';
 import { REPLAY_LABELS } from '../utils/playerQueue';
 import AutoplayTimeoutSelect from './AutoplayTimeoutSelect';
 
+const REPLAY_SHORT_LABELS = {
+  one: '1',
+  all: 'All',
+  off: 'Off'
+} as const;
+
 interface PlayerControlsProps {
   onPrevious?: () => void;
   onNext?: () => void;
@@ -54,6 +60,7 @@ const PlayerControls: React.FC<PlayerControlsProps> = ({
           )}
         </span>
         <span className="player-control-label">{REPLAY_LABELS[replayMode]}</span>
+        <span className="player-replay-mode-text">{REPLAY_SHORT_LABELS[replayMode]}</span>
       </button>
 
       <button
