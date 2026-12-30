@@ -3,9 +3,9 @@ import { FeedPost } from '../components/PostCard';
 export type ReplayMode = 'one' | 'all' | 'off';
 
 export const REPLAY_LABELS: Record<ReplayMode, string> = {
-  one: 'Replay one',
-  all: 'Replay all',
-  off: 'Replay off'
+  one: 'Replay 1',
+  all: 'Replay All',
+  off: 'Replay Off'
 };
 
 export const cycleReplayMode = (mode: ReplayMode): ReplayMode => {

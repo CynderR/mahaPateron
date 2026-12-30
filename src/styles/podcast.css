@@ -2198,6 +2198,32 @@ body.global-now-playing-active .podcast-main {
     flex: 1;
     min-width: 0;
     overflow: visible;
+    gap: 0.45rem;
+    flex-wrap: nowrap;
+  }
+
+  .stream-mobile-bar-player-controls .player-control-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .stream-mobile-bar-player-controls .player-control-btn svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .stream-mobile-bar-player-controls .player-replay-one-mark {
+    font-size: 0.78rem;
+  }
+
+  .stream-mobile-bar-player-controls .player-autoplay-timeout-select {
+    min-height: 2.25rem;
+    font-size: 0.82rem;
+    padding: 0.35rem 0.85rem;
   }
 
   .stream-mobile-bar-progress-row {
@@ -3184,6 +3210,27 @@ body.global-now-playing-active .podcast-main {
   height: 1rem;
 }
 
+.player-replay-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-replay-one-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  text-shadow: 0 0 3px #111, 0 0 3px #111;
+}
+
 .player-skip-btn {
   min-width: 2.5rem;
   justify-content: center;
@@ -3371,8 +3418,8 @@ html.native-app .is-offline-unavailable {
 }
 
 .stream-mobile-bar-icon-wrap.player-favorite-btn {
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
 .playlist-picker {

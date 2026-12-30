@@ -32,24 +32,33 @@ const PlayerControls: React.FC<PlayerControlsProps> = ({
     <div className={`player-controls ${className}`.trim()}>
       <button
         type="button"
-        className={`player-control-btn player-replay-btn${replayMode !== 'off' ? ' player-control-btn-active' : ''}`}
+        className={`player-control-btn player-replay-btn player-replay-${replayMode}${
+          replayMode !== 'off' ? ' player-control-btn-active' : ''
+        }`}
         onClick={cycleReplay}
         title={REPLAY_LABELS[replayMode]}
         aria-label={REPLAY_LABELS[replayMode]}
       >
-        <svg viewBox="0 0 24 24" aria-hidden>
-          <path
-            fill="currentColor"
-            d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"
-            opacity={replayMode === 'off' ? 0.45 : 1}
-          />
-        </svg>
+        <span className="player-replay-icon">
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path
+              fill="currentColor"
+              d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"
+              opacity={replayMode === 'off' ? 0.45 : 1}
+            />
+          </svg>
+          {replayMode === 'one' && (
+            <span className="player-replay-one-mark" aria-hidden>
+              1
+            </span>
+          )}
+        </span>
         <span className="player-control-label">{REPLAY_LABELS[replayMode]}</span>
       </button>
 
       <button
         type="button"
-        className={`player-control-btn${shuffle ? ' player-control-btn-active' : ''}`}
+        className={`player-control-btn player-shuffle-btn${shuffle ? ' player-control-btn-active' : ''}`}
         onClick={toggleShuffle}
         aria-label={shuffle ? 'Random play on' : 'Random play off'}
         title={shuffle ? 'Random play on' : 'Random play off'}
