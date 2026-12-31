@@ -1,7 +1,8 @@
 /* Authentication Styles */
 .auth-container {
   min-height: 100vh;
-  width: 100vw;
+  min-height: 100dvh;
+  width: 100%;
   position: relative;
   overflow-y: auto;
   overflow-x: hidden;
@@ -16,8 +17,9 @@
   position: fixed;
   top: -5%;
   left: -5%;
-  width: 110vw;
+  width: 110%;
   height: 110vh;
+  height: 110dvh;
   overflow: hidden;
   background-size: cover;
   background-position: center center;
@@ -54,6 +56,7 @@
 
 .auth-card {
   background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-radius: 1rem;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
@@ -323,8 +326,10 @@
   .auth-container {
     padding: 1rem;
     align-items: flex-start;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+    padding-top: calc(3.75rem + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(1rem + env(safe-area-inset-left, 0px));
+    padding-right: calc(1rem + env(safe-area-inset-right, 0px));
   }
   
   .auth-card {

@@ -16,7 +16,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({ postId, rssToken }) => {
   }
 
   return (
-    <audio className="pod-audio" controls preload="none">
+    <audio className="pod-audio" controls preload="none" playsInline>
       <source src={buildStreamUrl(postId, rssToken)} type="audio/mpeg" />
       Your browser does not support the audio element.
     </audio>

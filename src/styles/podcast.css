@@ -4,6 +4,7 @@
 
 .podcast-page {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-primary);
   color: var(--text-primary);
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -1334,6 +1335,7 @@ a.share-guest-dialog-primary {
 
 .stream-page {
   min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
   color: #fff;
   padding-bottom: 80px;
@@ -1404,6 +1406,7 @@ a.share-guest-dialog-primary {
   margin: 0 auto;
   padding: 5rem 1.5rem 2rem;
   min-height: calc(100vh - 80px);
+  min-height: calc(100dvh - 80px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1417,6 +1420,7 @@ a.share-guest-dialog-primary {
 .stream-card {
   width: 100%;
   background: linear-gradient(145deg, rgba(45, 55, 72, 0.82) 0%, rgba(26, 32, 44, 0.88) 45%, rgba(74, 85, 104, 0.75) 100%);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-radius: 4px;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
@@ -1515,11 +1519,13 @@ a.share-guest-dialog-primary {
 }
 
 .podcast-audio-element {
-  position: fixed;
-  left: -9999px;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  left: 0;
   bottom: 0;
-  width: 100px;
-  height: 32px;
+  opacity: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -1690,6 +1696,7 @@ a.share-guest-dialog-primary {
   right: 0;
   bottom: 0;
   pointer-events: none;
+  -webkit-clip-path: inset(0 calc(100% - var(--wf-progress, 0%)) 0 0);
   clip-path: inset(0 calc(100% - var(--wf-progress, 0%)) 0 0);
 }
 
@@ -2359,6 +2366,7 @@ body.global-now-playing-active .podcast-main {
 
 .feed-page {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .feed-page .ht-layout,
@@ -2369,6 +2377,7 @@ body.global-now-playing-active .podcast-main {
 
 .ht-page {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-primary);
   color: var(--text-primary);
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -2801,6 +2810,7 @@ body.global-now-playing-active .podcast-main {
   right: 0;
   bottom: 0;
   pointer-events: none;
+  -webkit-clip-path: inset(0 calc(100% - var(--wf-progress, 0%)) 0 0);
   clip-path: inset(0 calc(100% - var(--wf-progress, 0%)) 0 0);
 }
 
@@ -4041,6 +4051,7 @@ a.pod-btn {
 
 .public-share-page {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-primary, #0f1419);
   color: var(--text-primary, #f7fafc);
 }

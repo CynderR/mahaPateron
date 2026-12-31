@@ -235,6 +235,7 @@
   .pod-feed-mobile-only {
     background: var(--bg-primary);
     min-height: calc(100vh - 4.75rem);
+    min-height: calc(100dvh - 4.75rem);
     color: var(--text-primary);
   }
 
@@ -623,6 +624,7 @@
     top: 0;
     z-index: 5;
     background: rgba(10, 10, 10, 0.92);
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
@@ -670,6 +672,7 @@
     margin: 0 -0.25rem 1rem;
     padding: 0.35rem 0.25rem 0.65rem;
     background: rgba(10, 10, 10, 0.94);
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
 
@@ -1000,7 +1003,7 @@
     bottom: calc(100% + 0.35rem);
     left: auto;
     right: 0;
-    min-width: min(100vw - 2rem, 280px);
+    min-width: min(100% - 2rem, 280px);
     max-height: min(50vh, 320px);
     z-index: 50;
   }

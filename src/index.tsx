@@ -1,11 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import './styles/native-chrome.css';
 import { applyNativeAppClass } from './native/nativeChrome';
+import { ensureWebStorage } from './utils/ensureWebStorage';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
+ensureWebStorage();
 applyNativeAppClass();
 
 const root = ReactDOM.createRoot(

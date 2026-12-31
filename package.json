@@ -67,13 +67,23 @@
   "browserslist": {
     "production": [
       ">0.2%",
+      "last 2 versions",
+      "Firefox ESR",
+      "iOS >= 15",
+      "Safari >= 15",
+      "Chrome >= 100",
+      "Firefox >= 100",
+      "Edge >= 100",
+      "ChromeAndroid >= 100",
+      "FirefoxAndroid >= 100",
       "not dead",
       "not op_mini all"
     ],
     "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
+      "last 2 chrome version",
+      "last 2 firefox version",
+      "last 2 safari version",
+      "last 2 edge version"
     ]
   }
 }

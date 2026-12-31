@@ -31,7 +31,11 @@ export const shouldTryBlobFallback = (): boolean => isAndroidDevice();
 
 export const getStoredAuthToken = (): string | null => {
   if (typeof window === 'undefined') return null;
-  return localStorage.getItem('token') || sessionStorage.getItem('token');
+  try {
+    return localStorage.getItem('token') || sessionStorage.getItem('token');
+  } catch {
+    return null;
+  }
 };
 
 export const getCachedStreamBlob = (postId: string): string | null => blobCache.get(postId) ?? null;

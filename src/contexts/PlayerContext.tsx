@@ -144,12 +144,22 @@ const REPLAY_STORAGE_KEY = 'playerReplayMode';
 const SHUFFLE_STORAGE_KEY = 'playerShuffle';
 
 const readReplayMode = (): ReplayMode => {
-  const stored = localStorage.getItem(REPLAY_STORAGE_KEY);
-  if (stored === 'all' || stored === 'off' || stored === 'one') return stored;
+  try {
+    const stored = localStorage.getItem(REPLAY_STORAGE_KEY);
+    if (stored === 'all' || stored === 'off' || stored === 'one') return stored;
+  } catch {
+    // ignore blocked storage
+  }
   return 'off';
 };
 
-const readShuffle = (): boolean => localStorage.getItem(SHUFFLE_STORAGE_KEY) === 'true';
+const readShuffle = (): boolean => {
+  try {
+    return localStorage.getItem(SHUFFLE_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+};
 
 const SEEK_PLAYBACK_GRACE_MS = 15000;
 
@@ -1397,7 +1407,11 @@ export const PlayerProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   const cycleReplay = useCallback(() => {
     setReplayMode((prev) => {
       const next = cycleReplayMode(prev);
-      localStorage.setItem(REPLAY_STORAGE_KEY, next);
+      try {
+        localStorage.setItem(REPLAY_STORAGE_KEY, next);
+      } catch {
+        // ignore blocked storage
+      }
       return next;
     });
   }, []);
@@ -1405,7 +1419,11 @@ export const PlayerProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   const toggleShuffle = useCallback(() => {
     setShuffle((prev) => {
       const next = !prev;
-      localStorage.setItem(SHUFFLE_STORAGE_KEY, String(next));
+      try {
+        localStorage.setItem(SHUFFLE_STORAGE_KEY, String(next));
+      } catch {
+        // ignore blocked storage
+      }
       setShuffleOrder((order) => {
         if (!next) return [];
         return buildShuffleOrder(queue.length, currentIndex);

@@ -5,7 +5,8 @@ import { ThemeToggleFixed } from './ThemeToggle';
 import PasswordInput from './PasswordInput';
 import './Auth.css';
 
-const backgroundImages = ['/signal-2026-02-01-105917_002.jpeg'];
+const publicUrl = process.env.PUBLIC_URL || '';
+const backgroundImages = [`${publicUrl}/signal-2026-02-01-105917_002.jpeg`];
 
 const ResetPassword: React.FC = () => {
   // Randomly select an image on component mount

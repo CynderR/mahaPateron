@@ -6,7 +6,8 @@ import PasswordInput from './PasswordInput';
 import { isNativeApp } from '../native/platform';
 import './Auth.css';
 
-const backgroundImages = ['/signal-2026-02-01-105917_002.jpeg'];
+const publicUrl = process.env.PUBLIC_URL || '';
+const backgroundImages = [`${publicUrl}/signal-2026-02-01-105917_002.jpeg`];
 
 const SignIn: React.FC = () => {
   // Randomly select an image on component mount
@@ -22,7 +23,13 @@ const SignIn: React.FC = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(
-    () => localStorage.getItem('rememberMe') !== 'false'
+    () => {
+      try {
+        return localStorage.getItem('rememberMe') !== 'false';
+      } catch {
+        return true;
+      }
+    }
   );
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);

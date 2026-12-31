@@ -35,6 +35,8 @@ import './App.css';
 import './styles/themes.css';
 import './styles/podcast.css';
 import './styles/podcast-mobile.css';
+import './styles/browser-compat.css';
+import './styles/native-chrome.css';
 
 const NativeHomeRedirect: React.FC = () => {
   const { user, loading, isAdmin } = useAuth();

@@ -45,4 +45,5 @@ html.native-app.android-app .pod-stream-controls-sticky {
 
 html.native-app.android-app .theme-toggle-corner {
   top: calc(1rem + var(--native-status-bar-height));
+  right: 1rem;
 }

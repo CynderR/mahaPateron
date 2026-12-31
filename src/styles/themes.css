@@ -112,6 +112,14 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
@@ -147,8 +155,8 @@ body {
 
 .theme-toggle-corner {
   position: fixed;
-  top: 1rem;
-  right: 1rem;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  right: calc(1rem + env(safe-area-inset-right, 0px));
   z-index: 1000;
 }
 
@@ -165,9 +173,15 @@ body {
   gap: 0.5rem;
 }
 
-/* Smooth transitions for theme changes */
-* {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+/* Theme color changes stay on page surfaces so every node is not animated. */
+body,
+.App,
+.podcast-page,
+.ht-page,
+.feed-page,
+.library-page,
+.stream-page {
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 

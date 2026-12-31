@@ -8,7 +8,8 @@ import './Auth.css';
 // Configure axios baseURL (same as AuthContext)
 axios.defaults.baseURL = API_BASE_URL;
 
-const backgroundImages = ['/signal-2026-02-01-105917_002.jpeg'];
+const publicUrl = process.env.PUBLIC_URL || '';
+const backgroundImages = [`${publicUrl}/signal-2026-02-01-105917_002.jpeg`];
 
 const ForgotPassword: React.FC = () => {
   const [searchParams] = useSearchParams();

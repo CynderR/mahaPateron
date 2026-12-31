@@ -16,21 +16,35 @@ interface ThemeProviderProps {
 }
 
 const readStoredTheme = (): Theme => {
-  const savedTheme = localStorage.getItem('theme') as Theme;
-  return savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
+  try {
+    const savedTheme = localStorage.getItem('theme') as Theme;
+    return savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
+  } catch {
+    return 'light';
+  }
 };
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
     const initialTheme = readStoredTheme();
     document.documentElement.setAttribute('data-theme', initialTheme);
+    document.documentElement.style.colorScheme = initialTheme;
     return initialTheme;
   });
 
   // Update localStorage and document class when theme changes
   useEffect(() => {
-    localStorage.setItem('theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // Storage can be blocked; the in-session theme still applies.
+    }
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+    const themeColor = theme === 'dark' ? '#1a202c' : '#ffffff';
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.setAttribute('content', themeColor);
+    });
     syncNativeStatusBarStyle(theme);
   }, [theme]);
 
