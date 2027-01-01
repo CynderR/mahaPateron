@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { ThemeToggleFixed } from './ThemeToggle';
 import PasswordInput from './PasswordInput';
 import { isNativeApp } from '../native/platform';
+import { loadBrowserLogin, storeBrowserLogin } from '../utils/browserCredentials';
 import './Auth.css';
 
 const publicUrl = process.env.PUBLIC_URL || '';
@@ -19,6 +20,7 @@ const SignIn: React.FC = () => {
     setSelectedImage(backgroundImages[randomIndex]);
   }, []);
 
+  const formRef = useRef<HTMLFormElement>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -36,13 +38,30 @@ const SignIn: React.FC = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (native) return;
+    let cancelled = false;
+    loadBrowserLogin().then((saved) => {
+      if (cancelled || !saved) return;
+      setEmail((current) => current || saved.email);
+      setPassword((current) => current || saved.password);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [native]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setLoading(true);
 
     try {
-      await login(email, password, native ? true : rememberMe);
+      const keepSignedIn = native ? true : rememberMe;
+      await login(email, password, keepSignedIn);
+      if (keepSignedIn) {
+        await storeBrowserLogin(formRef.current, email, password);
+      }
       navigate('/dashboard');
     } catch (err: any) {
       setError(err.message);
@@ -74,7 +93,14 @@ const SignIn: React.FC = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="auth-form" autoComplete="on">
+        <form
+          ref={formRef}
+          onSubmit={handleSubmit}
+          className="auth-form"
+          method="post"
+          action="."
+          autoComplete="on"
+        >
           <div className="form-group">
             <label htmlFor="email">Email Address</label>
             <input
@@ -84,7 +110,7 @@ const SignIn: React.FC = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              autoComplete="username"
+              autoComplete="username email"
               placeholder="Enter your email"
             />
           </div>
@@ -111,6 +137,7 @@ const SignIn: React.FC = () => {
                   type="checkbox"
                   id="remember-me"
                   name="remember"
+                  autoComplete="on"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
                 />

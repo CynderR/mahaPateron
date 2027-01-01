@@ -3,7 +3,7 @@ export const isDeviceOffline = (): boolean =>
 
 export const isUnauthorized = (error: unknown): boolean => {
   const status = (error as { response?: { status?: number } } | null)?.response?.status;
-  return status === 401;
+  return status === 401 || status === 403;
 };
 
 export const isNetworkError = (error: unknown): boolean => {
